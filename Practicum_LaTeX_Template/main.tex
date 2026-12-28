@@ -1,0 +1,34 @@
+% Practicum report template. Compile with pdfLaTeX (run twice or three times).
+\documentclass[12pt,letterpaper,oneside]{report}
+\input{preamble}
+
+% ===== Fill in your details here =====
+\newcommand{\ReportTitle}{Type The Practicum Topic Title by Selecting This Box Text. If Your Title Runs To Two or More Lines, Keep Typing Without Creating A New Paragraph. Don’t Move This Box.}
+\newcommand{\AuthorName}{Author Name}
+\newcommand{\StudentID}{Student ID}
+\newcommand{\Semester}{Spring 2026}
+\newcommand{\University}{Department of Computer Science and Engineering \\
+IUBAT School of Computer Science and Engineering \\
+IUBAT—International University of Business Agriculture and Technology}
+
+\begin{document}
+\input{front/title}
+\input{front/approval}
+\pagenumbering{roman}\setcounter{page}{3}
+\input{front/letter}
+\input{front/certificate}
+\input{front/declaration}
+\input{front/supervisor}
+\input{front/abstract}
+\input{front/acknowledgments}
+\clearpage\tableofcontents
+\clearpage\listoffigures\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage\listoftables\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage\pagenumbering{arabic}
+\input{chapters/01-introduction}
+\input{chapters/02-overview}
+\input{chapters/03-methods}
+\input{chapters/04-conclusion}
+\input{chapters/references}
+\input{chapters/plagiarism}
+\end{document}

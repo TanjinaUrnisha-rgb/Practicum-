@@ -1,0 +1,46 @@
+\usepackage[left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx,textcomp}
+\usepackage{graphicx,setspace,indentfirst,array,longtable,enumitem,caption,titlesec,tocloft,url}
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\setstretch{1.43}
+\setlength{\parindent}{18pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=36pt}
+\setcounter{tocdepth}{2}
+
+% Chapter title on its own page, as in the Word template
+\titleclass{\chapter}{top}
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{14}{20}\selectfont}{Chapter \thechapter.}{20pt}{}[\clearpage]
+\titlespacing*{\chapter}{0pt}{220pt}{0pt}
+\titleformat{\section}{\normalsize}{\thesection}{0.4em}{}
+\titleformat{\subsection}{\normalsize}{\uline{\thesubsection}}{0pt}{\uline{\ }\uline}
+
+% Unnumbered headings
+\newcommand{\frontsection}[1]{\clearpage\phantomsection\addcontentsline{toc}{chapter}{#1}%
+  {\centering\bfseries\fontsize{14}{20}\selectfont #1\par}\vspace{24pt}}
+\newcommand{\references}{\frontsection{References}}
+
+% Figure placeholder. To use a picture, replace \fbox{...} with \includegraphics.
+\newcommand{\figurebox}[3]{\begin{figure}[htbp]\centering
+  \fbox{\parbox[c][120pt][c]{0.8\linewidth}{\centering #1}}
+  \caption{#2}\label{#3}\end{figure}}
+\captionsetup{labelsep=space,font=normalsize}
+
+% Contents, list of figures, list of tables
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\large}\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\large}\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\large}\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftchapfont}{\normalfont}\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchappresnum}{Chapter }\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{68pt}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{0pt}
+\renewcommand{\cftfigpresnum}{Figure }\setlength{\cftfignumwidth}{64pt}
+\renewcommand{\cfttabpresnum}{Table }\setlength{\cfttabnumwidth}{60pt}
