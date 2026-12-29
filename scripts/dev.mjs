@@ -7,9 +7,26 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const children = [];
 const apiPort = Number(process.env.PORT ?? 4100);
 const frontendPort = Number(process.env.FRONTEND_PORT ?? 5174);
+let stopping = false;
 
 function stopServers() {
-  for (const child of children) child.kill();
+  if (stopping) return;
+  stopping = true;
+  for (const child of children) {
+    if (!child.pid || child.exitCode !== null || child.signalCode !== null)
+      continue;
+    // Watch mode owns a backend child process as well as the watcher itself.
+    if (process.platform === "win32") {
+      spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], {
+        stdio: "ignore",
+        windowsHide: true,
+      });
+    } else child.kill();
+  }
+}
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, stopServers);
 }
 
 function startServer(args, folder, env) {
@@ -20,11 +37,15 @@ function startServer(args, folder, env) {
     windowsHide: true,
   });
   children.push(child);
+  child.on("error", (error) => {
+    console.error(`Could not start ${folder}: ${error.message}`);
+    process.exitCode = 1;
+    stopServers();
+  });
   child.on("exit", (code) => {
-    if (code) {
-      stopServers();
-      process.exitCode = code;
-    }
+    if (stopping) return;
+    process.exitCode = code ?? 1;
+    stopServers();
   });
   return child;
 }
@@ -32,7 +53,7 @@ function startServer(args, folder, env) {
 async function waitForApi(api) {
   const healthUrl = `http://127.0.0.1:${apiPort}/health`;
   for (let attempt = 0; attempt < 100; attempt++) {
-    if (api.exitCode !== null) return false;
+    if (stopping || api.exitCode !== null) return false;
     try {
       const health = await fetch(healthUrl, {
         signal: AbortSignal.timeout(500),
@@ -46,7 +67,7 @@ async function waitForApi(api) {
   return false;
 }
 
-const api = startServer(["--import", "tsx", "src/server.ts"], "backend", {
+const api = startServer(["--watch", "src/server.js"], "backend", {
   APP_ORIGIN: process.env.APP_ORIGIN ?? `http://127.0.0.1:${frontendPort}`,
   ...(process.argv.includes("--demo") ? { APP_MODE: "demo" } : {}),
 });
@@ -55,11 +76,8 @@ if (await waitForApi(api)) {
     API_INTERNAL_ORIGIN:
       process.env.API_INTERNAL_ORIGIN ?? `http://127.0.0.1:${apiPort}`,
   });
-} else {
+} else if (!stopping) {
   console.error("The API did not start. Check its startup message.");
-  api.kill();
+  stopServers();
   process.exitCode = 1;
-}
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, stopServers);
 }

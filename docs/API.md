@@ -4,6 +4,8 @@ Prefix `/api/v1`. Success `{data:...}`; failure `{error:{code,message},requestId
 
 Master/document saves use `{data:<payload>,revision:<current revision>}`. Same-key/same-payload retries return the original result; changed payloads conflict. Stock cannot be edited through product inputs.
 
+The workspace includes settings, products, categories, parties, documents, invoices, movements, reorder suggestions, balances, staff, audit, reconciliation, and summary statistics. The server applies permission-based filtering before sending the response. Clerk responses can omit stock value, line costs and movement value fields. The frontend treats those fields as optional.
+
 | Method/path | Behavior |
 |---|---|
 | GET `/status`; GET `/health` outside prefix | Runtime/sample/readiness status |
@@ -27,6 +29,8 @@ Master/document saves use `{data:<payload>,revision:<current revision>}`. Same-k
 Kinds: `purchase-order`, `goods-receipt`, `sales-order`, `customer-return`, `supplier-return`, `adjustment`, `stock-count`, `settlement`.
 
 Common fields: `partyId`, `sourceId`, `notes`, `lines`. Lines accept `productId`, whole `quantity`, optional `unitPriceMinor`, `discountMinor`, `taxBps`; receipts allow `rejectedQuantity`. Server owns numbering, actor, total/cost/name/SKU snapshots and movements; duplicate SKU lines fail.
+
+Each kind has a strict input schema. Fields belonging to another workflow are rejected, such as payment fields on a sales order. Settlement lines must be empty and may be omitted. Product preview and commit use the same validation rules; commit rechecks current stored data.
 
 - PO: supplier and explicit costs; optional expectedDate. Confirmation changes no physical stock.
 - Receipt: source PO, accepted/rejected quantities, actual costs; cumulative receiving cannot exceed commitment.

@@ -1,6 +1,6 @@
 # Stockroom — Inventory Management System
 
-A standalone small-business application for purchasing, stock, sales, returns, counts, replenishment, payments, and reporting. Built with React/Vite, Express, TypeScript, and MongoDB/Mongoose.
+A standalone small-business application for purchasing, stock, sales, returns, counts, replenishment, payments, and reporting. Built with JavaScript, React/Vite, Express, and MongoDB/Mongoose.
 
 ## Open the demonstration
 
@@ -30,7 +30,7 @@ Use **Use admin demo**, **Use manager demo**, or **Use clerk demo**. Accounts: `
 
 ## Fresh installation
 
-Use Node **22 LTS** (tested: 22.16.0) and npm 10. Three independent lockfiles are included:
+Use Node **22 LTS** (supported range `>=22.12 <25`) and npm 10. Install from the three lockfiles before starting the demo.
 
 ```powershell
 npm ci
@@ -39,7 +39,9 @@ npm --prefix frontend ci
 npm run demo
 ```
 
-`npm run dev` uses private backend configuration; absent configuration, database access stays deferred. Frontend edits reload; restart the launcher after backend edits.
+`npm run dev` uses private backend configuration and starts in deferred mode when that configuration is absent. Node watches backend edits and Vite reloads frontend edits. A backend restart resets the temporary demo data.
+
+`npm run build` writes the production frontend to `frontend/dist`. To run the API by itself, use `npm --prefix backend start` from the project root. It runs `backend/src/server.js` directly from the backend package.
 
 ## Persistence and verification
 
@@ -55,8 +57,10 @@ Browser tests use sample servers on 4111 and 5175. Database tests use a disposab
 
 ## Where to find the code
 
-- `backend/src/app/create-app.ts` mounts the API. Draft and posting requests enter `backend/src/modules/documents/` and call the corresponding purchasing, sales, return or settlement service. Stock rules and posting are in `backend/src/modules/inventory/`.
-- `frontend/src/app/routes.tsx` connects the menu to feature screens. Product screens, document screens, movement history and replenishment have named page files under `frontend/src/features/`.
+- `backend/src/app/create-app.js` mounts the API. Draft and posting requests enter `backend/src/modules/documents/` and call the corresponding purchasing, sales, return or settlement service. Stock rules and posting are in `backend/src/modules/inventory/`.
+- Login, refresh and logout enter `backend/src/modules/auth/auth.routes.js` and call `auth.service.js`. Password rules are in `password.service.js`. Staff account changes enter `backend/src/modules/users/users.routes.js` and call `users.service.js`.
+- `frontend/src/app/routes.jsx` connects the menu to feature screens. Product screens, document screens, movement history and replenishment have named page files under `frontend/src/features/`.
+- `frontend/src/features/documents/document-editor.jsx` selects the payment, return or stock/order editor. The frontend makes HTTP requests through `frontend/src/shared/http/client.js`. [API reference](docs/API.md)
 - `scripts/` contains the development and test launchers. Core tests live with their backend or frontend package. Browser journeys live in `tests/browser/`.
 
 Open the Inventory Management System folder directly in VS Code to apply the project settings that hide generated files from the Explorer.
@@ -67,7 +71,7 @@ One business/location, whole-unit SKUs, BDT, manual payments, and complete sales
 
 - [Scope](docs/UNIVERSITY_PROJECT_SCOPE.md), [architecture](docs/ARCHITECTURE.md), and [API](docs/API.md)
 - [Database setup](docs/DATABASE_SETUP.md), [backup/restore](docs/BACKUP_RESTORE.md), and [demo walkthrough](docs/DEMO_GUIDE.md)
-- [Implementation status](docs/IMPLEMENTATION_STATUS.md) and [cleanup record](docs/CLEANUP_PLAN.md)
+- [Implementation status and project history](docs/IMPLEMENTATION_STATUS.md)
 
 ## Contributors
 

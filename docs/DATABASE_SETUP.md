@@ -46,6 +46,8 @@ try { npm run provision:admin } finally { Remove-Item Env:INVENTORY_ADMIN_PASSWO
 
 Run `npm run dev` or `start.ps1`; open http://127.0.0.1:5174 and sign in. Create staff in **Staff & access**, edit business identity, and use reviewed opening documents/imports for opening inventory. `start.ps1 -Demo` explicitly selects isolated temporary samples even if a private Mongo configuration exists.
 
+For API-only operation, run `npm --prefix backend start` from the project root. Node starts the JavaScript source from the backend directory, where it loads the private `.env` file.
+
 ## Test isolation
 
 `npm run test:database` starts a disposable replica set on **27129** with a directory under the OS temp folder and newly named acceptance databases. The runner stops its process and reclaims the directory. If a run fails, `artifacts/mongo-test-failure/` contains the latest summary and MongoDB log when available. The operational database uses its own separate directory and port.

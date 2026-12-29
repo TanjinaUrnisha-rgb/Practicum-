@@ -159,7 +159,7 @@ async function main() {
         "node_modules/vitest/vitest.mjs",
         "run",
         "--config",
-        "vitest.mongo.config.ts",
+        "vitest.mongo.config.js",
       ],
       {
         cwd: join(root, "backend"),

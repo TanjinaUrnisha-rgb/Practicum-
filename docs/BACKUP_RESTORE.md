@@ -17,7 +17,7 @@ $env:MONGODB_DATABASE = 'inventory_check_restore'
 try { npm --prefix backend run restore -- "../backups/inventory-backup.json" } finally { Remove-Item Env:MONGODB_DATABASE }
 ```
 
-Restore checks schema version, expected collections, identities, quantity/value bounds, and ledger reconciliation; refuses a populated target; restores images; and revokes restored sessions/credential versions. Sign in again after selecting the restored database for inspection.
+Restore checks schema version, expected collections, identities, complete record fields, document/source/line and other required links, quantity/value bounds, and ledger reconciliation. It refuses a populated target, restores images, and revokes restored sessions/credential versions. Sign in again after selecting the restored database for inspection.
 
 Compare per-SKU balances/value/reservations, master/document/invoice counts, source links, images, returns, dues, and reconciliation differences. Do not switch ongoing trading until validation passes. Automated acceptance covers empty-target restore with real MongoDB and image bytes, plus refusal of populated/inconsistent snapshots; it is not an operational scheduled backup/disaster-recovery service.
 

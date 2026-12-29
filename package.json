@@ -9,12 +9,11 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "demo": "node scripts/dev.mjs --demo",
-    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "build": "npm --prefix frontend run build",
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "verify": "node scripts/check-architecture.mjs && npm test && npm run build",
     "pretest:browser": "npm run build",
     "test:browser": "playwright test",
-    "pretest:database": "npm --prefix backend run build",
     "test:database": "node scripts/test-database.mjs",
     "db:init": "npm --prefix backend run db:init",
     "db:start": "node scripts/mongodb-local.mjs",
@@ -22,6 +21,7 @@
     "provision:admin": "npm --prefix backend run provision:admin"
   },
   "devDependencies": {
+    "@babel/parser": "7.29.17",
     "@playwright/test": "1.51.1",
     "prettier": "^3.5.3"
   }
